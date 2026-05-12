@@ -1,0 +1,32 @@
+# Custom 04: Single gate path versus parallel gate path
+nb_drones: 16
+
+start_hub: start 0 0 [color=green max_drones=16]
+hub: single_gate 1 -1 [color=orange max_drones=1]
+hub: single_exit 2 -1 [color=orange max_drones=1]
+hub: p_gate_1 1 1 [color=cyan max_drones=2]
+hub: p_gate_2 1 2 [color=cyan max_drones=2]
+hub: p_gate_3 1 3 [color=cyan max_drones=2]
+hub: p_mid_1 2 1 [color=blue max_drones=3]
+hub: p_mid_2 2 2 [color=blue max_drones=3]
+hub: p_mid_3 2 3 [color=blue max_drones=3]
+hub: merge 3 0 [color=yellow max_drones=8]
+end_hub: goal 4 0 [color=green max_drones=16]
+
+# Direct short route through a harsh bottleneck
+connection: start-single_gate [max_link_capacity=1]
+connection: single_gate-single_exit [max_link_capacity=1]
+connection: single_exit-merge [max_link_capacity=1]
+
+# Slightly longer but with parallel capacity
+connection: start-p_gate_1 [max_link_capacity=2]
+connection: start-p_gate_2 [max_link_capacity=2]
+connection: start-p_gate_3 [max_link_capacity=2]
+connection: p_gate_1-p_mid_1 [max_link_capacity=2]
+connection: p_gate_2-p_mid_2 [max_link_capacity=2]
+connection: p_gate_3-p_mid_3 [max_link_capacity=2]
+connection: p_mid_1-merge [max_link_capacity=2]
+connection: p_mid_2-merge [max_link_capacity=2]
+connection: p_mid_3-merge [max_link_capacity=2]
+
+connection: merge-goal [max_link_capacity=4]

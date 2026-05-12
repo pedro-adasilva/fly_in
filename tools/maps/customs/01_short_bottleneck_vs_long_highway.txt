@@ -1,0 +1,31 @@
+# Custom 01: Short bottleneck vs long high-capacity highway
+nb_drones: 14
+
+start_hub: start 0 0 [color=green max_drones=14]
+hub: short_a 1 -1 [color=orange max_drones=1]
+hub: short_b 2 -1 [color=orange max_drones=1]
+hub: short_c 3 -1 [color=orange max_drones=1]
+hub: long_1 1 1 [color=blue max_drones=6]
+hub: long_2 2 1 [color=blue max_drones=6]
+hub: long_3 3 1 [color=blue max_drones=6]
+hub: long_4 4 1 [color=blue max_drones=6]
+hub: long_5 5 1 [color=blue max_drones=6]
+hub: merge 6 0 [color=yellow max_drones=8]
+end_hub: goal 7 0 [color=green max_drones=14]
+
+# Short route: very small per-link capacity (strong bottleneck)
+connection: start-short_a [max_link_capacity=1]
+connection: short_a-short_b [max_link_capacity=1]
+connection: short_b-short_c [max_link_capacity=1]
+connection: short_c-merge [max_link_capacity=1]
+
+# Long route: many hops but high throughput
+connection: start-long_1 [max_link_capacity=4]
+connection: long_1-long_2 [max_link_capacity=4]
+connection: long_2-long_3 [max_link_capacity=4]
+connection: long_3-long_4 [max_link_capacity=4]
+connection: long_4-long_5 [max_link_capacity=4]
+connection: long_5-merge [max_link_capacity=4]
+
+# Shared finish
+connection: merge-goal [max_link_capacity=5]

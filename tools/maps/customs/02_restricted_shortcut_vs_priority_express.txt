@@ -1,0 +1,28 @@
+# Custom 02: Restricted shortcut vs priority express corridor
+nb_drones: 10
+
+start_hub: start 0 0 [color=green max_drones=10]
+hub: r1 1 -1 [zone=restricted color=red max_drones=3]
+hub: r2 2 -1 [zone=restricted color=red max_drones=3]
+hub: r3 3 -1 [zone=restricted color=red max_drones=3]
+hub: p1 1 1 [zone=priority color=cyan max_drones=5]
+hub: p2 2 1 [zone=priority color=cyan max_drones=5]
+hub: p3 3 1 [zone=priority color=cyan max_drones=5]
+hub: p4 4 1 [zone=priority color=cyan max_drones=5]
+hub: join 5 0 [color=yellow max_drones=8]
+end_hub: goal 6 0 [color=green max_drones=10]
+
+# Short path in hops, but restricted zones cost more time in simulation
+connection: start-r1 [max_link_capacity=2]
+connection: r1-r2 [max_link_capacity=2]
+connection: r2-r3 [max_link_capacity=2]
+connection: r3-join [max_link_capacity=2]
+
+# Longer path in hops, but priority and high capacity
+connection: start-p1 [max_link_capacity=4]
+connection: p1-p2 [max_link_capacity=4]
+connection: p2-p3 [max_link_capacity=4]
+connection: p3-p4 [max_link_capacity=4]
+connection: p4-join [max_link_capacity=4]
+
+connection: join-goal [max_link_capacity=4]

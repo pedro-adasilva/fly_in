@@ -1,0 +1,30 @@
+# Custom 03: Merge pressure and queue balancing
+nb_drones: 12
+
+start_hub: start 0 0 [color=green max_drones=12]
+hub: a1 1 -2 [color=blue max_drones=4]
+hub: a2 2 -2 [color=blue max_drones=4]
+hub: b1 1 0 [color=blue max_drones=4]
+hub: b2 2 0 [color=blue max_drones=4]
+hub: c1 1 2 [color=blue max_drones=4]
+hub: c2 2 2 [color=blue max_drones=4]
+hub: merge 3 0 [color=orange max_drones=2]
+hub: buffer 4 0 [color=yellow max_drones=3]
+end_hub: goal 5 0 [color=green max_drones=12]
+
+# Three feeders toward one constrained merge
+connection: start-a1 [max_link_capacity=3]
+connection: a1-a2 [max_link_capacity=3]
+connection: a2-merge [max_link_capacity=2]
+
+connection: start-b1 [max_link_capacity=3]
+connection: b1-b2 [max_link_capacity=3]
+connection: b2-merge [max_link_capacity=2]
+
+connection: start-c1 [max_link_capacity=3]
+connection: c1-c2 [max_link_capacity=3]
+connection: c2-merge [max_link_capacity=2]
+
+# Exit side with moderate capacity
+connection: merge-buffer [max_link_capacity=2]
+connection: buffer-goal [max_link_capacity=2]
